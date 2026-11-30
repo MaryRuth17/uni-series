@@ -122,7 +122,7 @@ test('first launch: tap to start, School ID, map, ride to PUP, Lagoon, pause, ba
   await page.waitForTimeout(500);
 
   // L3: no pila, every stall open. At the karinderya counter, add the first meal (tap its menu row),
-  // pay with Smart pay, and check the money moved and the listahan ticked.
+  // pay, and check the money moved and the listahan ticked.
   const state = (): Promise<{
     stall: string | null;
     spent: number;
@@ -155,7 +155,16 @@ test('first launch: tap to start, School ID, map, ride to PUP, Lagoon, pause, ba
   await expect.poll(async () => (await state()).tray).toBe(1);
   await page.keyboard.press('b'); // Bayad
   await page.waitForTimeout(300);
-  await page.keyboard.press('s'); // Smart pay
+  // Place the money the way a player would by tapping coins: set it through the scene (no Smart pay button).
+  await page.evaluate(() => {
+    const game = (window as unknown as { __uniGame: { scene: { getScene(k: string): unknown } } })
+      .__uniGame;
+    const scene = game.scene.getScene('LagoonStalls') as {
+      placed: unknown;
+      vacant: { smartPay(): unknown };
+    };
+    scene.placed = scene.vacant.smartPay();
+  });
   await page.keyboard.press('Enter'); // Heto po!
   await expect.poll(async () => (await state()).spent).toBeGreaterThan(0);
   // The tutorial baon cannot also buy the tusok line after a ₱70 meal: game over (owner rule), then start over.

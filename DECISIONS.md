@@ -471,3 +471,6 @@ Specs: [SPEC.md](SPEC.md) (§), [SPEC-homepage.md](SPEC-homepage.md) (H§), [SPE
   ID photo frame. The old 24x24 crop cut hair off five girl styles and one boy style (up to 71 of 340 hair pixels); the
   new one keeps every hair pixel of all 16 styles (measured on the baked PNGs). The map tag's x moved into `MAP.idChip`
   (180, where it was drawn).
+- **L-040 — No Smart pay button in the payment view.** The guided round says to tap coins and bills, so the Smart pay
+  button and its S key are gone and the tutorial text no longer mentions it. `LagoonVacant.smartPay()` stays (the bot,
+  the sim and the generator's proven route use it). The smoke test sets the placed money through the scene instead.

@@ -5,7 +5,7 @@
  * edge); the menu as cards, each food once (picture, name, price tag, busog, and a green strip naming the
  * listahan line it ticks; tap a card to add it); one help line; the tray bar (one slot per item the tray
  * holds, the total over the money left, Bayad and Kain na!); the payment view (tap coins and bills onto the
- * counter, see the total, what is placed and the sukli, Smart pay, Heto po!); the sawsawan picker for tusok
+ * counter, see the total, what is placed and the sukli, Heto po!); the sawsawan picker for tusok
  * food; the top bar and the cork-board HUD (listahan, busog, wallet). There is no pila: a stall's counter is
  * always free. The owner's rules (L-034): an order that costs more than the money left, finishing with the
  * listahan unfinished, or money that can no longer buy anything still needed, is game over
@@ -721,21 +721,6 @@ export class LagoonStallsScene extends Phaser.Scene {
     c.add(
       new Button(
         this,
-        86,
-        296,
-        t('pupLagoon.pay.smart'),
-        () => {
-          const s = this.vacant.smartPay();
-          if (s) this.placed = s;
-          this.sfx(SFX.coin);
-          this.drawPayment('');
-        },
-        { width: 96, height: 20, sound: null },
-      ),
-    );
-    c.add(
-      new Button(
-        this,
         194,
         296,
         t('pupLagoon.pay.clear'),
@@ -1363,12 +1348,6 @@ export class LagoonStallsScene extends Phaser.Scene {
       if (!this.modal) this.flip(1);
     });
     kb.on('keydown-B', () => (this.modal ? undefined : this.openPayment()));
-    kb.on('keydown-S', () => {
-      if (!this.modal || !this.vacant.currentOrder.length) return;
-      const s = this.vacant.smartPay();
-      if (s) this.placed = s;
-      this.drawPayment('');
-    });
     kb.on('keydown-ENTER', () => {
       if (
         this.modal &&
